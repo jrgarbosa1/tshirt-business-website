@@ -12,11 +12,15 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [groups, setGroups] = useState({});
-  const [quantities, setQuantities] = useState({});
-  const [cart, setCart] = useState([]);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [showCart, setShowCart] = useState(false);
   const [chart, setChart] = useState(null);
+
+  const [group, setGroup] = useState("Adult");
+  const [quantities, setQuantities] = useState({});
+  const [shirtDetails, setShirtDetails] = useState([]);
+  const [cart, setCart] = useState([]);
 
   useEffect(() => {
     async function loadStore() {
@@ -58,88 +62,110 @@ function App() {
       maximumFractionDigits: 2,
     }).format(price);
 
-  const getGroup = (product) => {
-    return groups[product.id] || "Adult";
-  };
+  const getSizes = (selectedGroup) =>
+    selectedGroup === "Kids" ? KIDS_SIZES : ADULT_SIZES;
 
-  const getChart = (product, group) => {
-    return group === "Kids"
+  const getChart = (product, selectedGroup) =>
+    selectedGroup === "Kids"
       ? product.kids_size_chart
       : product.adult_size_chart;
+
+  const openOrder = (product) => {
+    setSelectedProduct(product);
+    setGroup("Adult");
+    setQuantities({});
+    setShirtDetails([]);
+    setChart(null);
+    setShowCart(false);
   };
 
-  const getSizes = (group) =>
-    group === "Kids" ? KIDS_SIZES : ADULT_SIZES;
+  const closeOrder = () => {
+    setSelectedProduct(null);
+    setQuantities({});
+    setShirtDetails([]);
+  };
 
-  const getQuantityKey = (product, group) =>
-    `${product.id}-${group}`;
-
-  const getQuantities = (product, group) =>
-    quantities[getQuantityKey(product, group)] || {};
-
-  const getTotalQuantity = (product, group) =>
-    Object.values(getQuantities(product, group)).reduce(
-      (total, quantity) => total + (Number(quantity) || 0),
-      0
-    );
-
-  const updateQuantity = (product, group, size, value) => {
-    const key = getQuantityKey(product, group);
+  const updateQuantity = (size, value) => {
     const safeValue = Math.max(0, Math.floor(Number(value) || 0));
 
     setQuantities((previous) => ({
       ...previous,
-      [key]: {
-        ...(previous[key] || {}),
-        [size]: safeValue,
-      },
+      [size]: safeValue,
     }));
   };
 
-  const addToCart = (product) => {
-    const group = getGroup(product);
-    const selectedQuantities = getQuantities(product, group);
+  const totalQuantity = Object.values(quantities).reduce(
+    (sum, value) => sum + (Number(value) || 0),
+    0
+  );
 
-    const selectedSizes = getSizes(group)
-      .map((size) => ({
-        size,
-        quantity: Number(selectedQuantities[size]) || 0,
-      }))
-      .filter((item) => item.quantity > 0);
-
-    const total = selectedSizes.reduce(
-      (sum, item) => sum + item.quantity,
-      0
-    );
-
-    if (total === 0) {
+  const createShirtDetails = () => {
+    if (totalQuantity === 0) {
       alert("Please enter at least one size quantity.");
       return;
     }
 
-    setCart((previous) => [
-      ...previous,
-      {
-        productId: product.id,
-        name: product.name,
-        group,
-        price: Number(product.price),
-        sizes: selectedSizes,
-        quantity: total,
-      },
-    ]);
+    const entries = [];
 
-    setQuantities((previous) => ({
-      ...previous,
-      [getQuantityKey(product, group)]: {},
-    }));
+    getSizes(group).forEach((size) => {
+      const quantity = Number(quantities[size]) || 0;
 
+      for (let i = 0; i < quantity; i++) {
+        entries.push({
+          size,
+          name: "",
+          number: "",
+          namePlacement: "none",
+          numberPlacement: "none",
+        });
+      }
+    });
+
+    setShirtDetails(entries);
+  };
+
+  const updateShirtDetail = (index, field, value) => {
+    setShirtDetails((previous) =>
+      previous.map((shirt, i) =>
+        i === index ? { ...shirt, [field]: value } : shirt
+      )
+    );
+  };
+
+  const addToCart = () => {
+    if (!selectedProduct || shirtDetails.length === 0) {
+      alert("Please create your individual shirt details first.");
+      return;
+    }
+
+    const invalidDetails = shirtDetails.some((shirt) => {
+      if (shirt.namePlacement !== "none" && !shirt.name.trim()) return true;
+      if (shirt.numberPlacement !== "none" && !shirt.number.trim()) return true;
+      return false;
+    });
+
+    if (invalidDetails) {
+      alert("Please complete the name or number for your selected personalization.");
+      return;
+    }
+
+    const item = {
+      productId: selectedProduct.id,
+      name: selectedProduct.name,
+      group,
+      price: Number(selectedProduct.price),
+      shirts: shirtDetails.map((shirt) => ({ ...shirt })),
+      quantity: shirtDetails.length,
+    };
+
+    setCart((previous) => [...previous, item]);
+    closeOrder();
     setShowCart(true);
   };
 
   const removeCartItem = (index) => {
     setCart((previous) =>
-      previous.filter((_, itemIndex) => itemIndex !== index)
+      previous.filter((_, i) => i !== index)
     );
   };
 
@@ -172,7 +198,10 @@ function App() {
 
         <button
           className="cart"
-          onClick={() => setShowCart(!showCart)}
+          onClick={() => {
+            setShowCart(true);
+            setSelectedProduct(null);
+          }}
         >
           Cart ({cartQuantity})
         </button>
@@ -208,7 +237,7 @@ function App() {
         <section className="shop-section" id="shop">
           <p className="eyebrow">OUR COLLECTION</p>
           <h2>Find Your Style.</h2>
-          <p>Choose your apparel, sizes, and quantities.</p>
+          <p>Choose your favorite apparel and customize your order.</p>
 
           {loading && <p>Loading products...</p>}
           {error && <p>{error}</p>}
@@ -219,12 +248,6 @@ function App() {
                 const category = categories.find(
                   (item) => item.id === product.category_id
                 );
-
-                const hasKids = Boolean(product.kids_size_chart);
-                const group = getGroup(product);
-                const sizes = getSizes(group);
-                const total = getTotalQuantity(product, group);
-                const chartUrl = getChart(product, group);
 
                 return (
                   <div className="product-card" key={product.id}>
@@ -241,90 +264,14 @@ function App() {
 
                     <h3>{product.name}</h3>
                     <p>{category?.name || "Custom Apparel"}</p>
-
                     <h3>{formatPrice(product.price)} / piece</h3>
 
-                    <div className="product-order">
-                      <label>Size category</label>
-
-                      {hasKids ? (
-                        <select
-                          value={group}
-                          onChange={(event) =>
-                            setGroups((previous) => ({
-                              ...previous,
-                              [product.id]: event.target.value,
-                            }))
-                          }
-                        >
-                          <option value="Adult">Adult</option>
-                          <option value="Kids">Kids</option>
-                        </select>
-                      ) : (
-                        <p>Adult Sizes</p>
-                      )}
-
-                      <button
-                        type="button"
-                        className="size-chart-button"
-                        onClick={() =>
-                          chartUrl
-                            ? setChart({
-                                name: product.name,
-                                group,
-                                url: chartUrl,
-                              })
-                            : alert("Size chart is not available.")
-                        }
-                      >
-                        View {group} Size Chart
-                      </button>
-
-                      <h4>Select quantities per size</h4>
-
-                      <div className="size-grid">
-                        {sizes.map((size) => (
-                          <label key={size} className="size-option">
-                            <span>{size}</span>
-                            <input
-                              type="number"
-                              min="0"
-                              step="1"
-                              value={
-                                getQuantities(product, group)[size] ?? 0
-                              }
-                              onChange={(event) =>
-                                updateQuantity(
-                                  product,
-                                  group,
-                                  size,
-                                  event.target.value
-                                )
-                              }
-                            />
-                          </label>
-                        ))}
-                      </div>
-
-                      <p className="size-total">
-                        Total pieces: <strong>{total}</strong>
-                      </p>
-
-                      <p className="size-total">
-                        Subtotal:{" "}
-                        <strong>
-                          {formatPrice(total * Number(product.price))}
-                        </strong>
-                      </p>
-
-                      <button
-                        type="button"
-                        className="shop-button add-cart-button"
-                        onClick={() => addToCart(product)}
-                      >
-                        ADD TO CART
-                      </button>
-                    </div>
+                    <button
+                      className="shop-button add-cart-button"
+                      onClick={() => openOrder(product)}
+                    >
+                      ORDER NOW
+                    </button>
                   </div>
                 );
               })}
@@ -339,15 +286,195 @@ function App() {
           </p>
           <p className="coming">CUSTOM ORDERING COMING SOON</p>
         </section>
+      </main>
 
-        {showCart && (
-          <section className="cart-section" id="shopping-cart">
-            <div className="cart-heading">
-              <h2>Your Shopping Cart</h2>
-              <button onClick={() => setShowCart(false)}>
-                Close
-              </button>
+      {selectedProduct && (
+        <div className="chart-overlay" onClick={closeOrder}>
+          <div
+            className="chart-modal order-modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button className="chart-close" onClick={closeOrder}>
+              ✕ Close
+            </button>
+
+            <h2>{selectedProduct.name}</h2>
+            <h3>{formatPrice(selectedProduct.price)} / piece</h3>
+
+            <label>Size category</label>
+
+            {selectedProduct.kids_size_chart ? (
+              <select
+                value={group}
+                onChange={(event) => {
+                  setGroup(event.target.value);
+                  setQuantities({});
+                  setShirtDetails([]);
+                }}
+              >
+                <option value="Adult">Adult</option>
+                <option value="Kids">Kids</option>
+              </select>
+            ) : (
+              <p>Adult Sizes</p>
+            )}
+
+            <button
+              type="button"
+              className="size-chart-button"
+              onClick={() => {
+                const url = getChart(selectedProduct, group);
+                if (url) {
+                  setChart({
+                    name: selectedProduct.name,
+                    group,
+                    url,
+                  });
+                } else {
+                  alert("Size chart is not available.");
+                }
+              }}
+            >
+              VIEW {group.toUpperCase()} SIZE CHART
+            </button>
+
+            <h3>Select quantities per size</h3>
+
+            <div className="size-grid">
+              {getSizes(group).map((size) => (
+                <label className="size-option" key={size}>
+                  <span>{size}</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={quantities[size] ?? 0}
+                    onChange={(event) =>
+                      updateQuantity(size, event.target.value)
+                    }
+                  />
+                </label>
+              ))}
             </div>
+
+            <p className="size-total">
+              Total pieces: <strong>{totalQuantity}</strong>
+            </p>
+
+            <p className="size-total">
+              Subtotal:{" "}
+              <strong>
+                {formatPrice(totalQuantity * Number(selectedProduct.price))}
+              </strong>
+            </p>
+
+            <button
+              className="shop-button add-cart-button"
+              onClick={createShirtDetails}
+            >
+              CONTINUE TO SHIRT DETAILS
+            </button>
+
+            {shirtDetails.length > 0 && (
+              <div className="shirt-details-section">
+                <h3>Individual Shirt Details</h3>
+                <p>
+                  Personalization is optional. Leave it blank for plain shirts.
+                </p>
+
+                {shirtDetails.map((shirt, index) => (
+                  <div className="shirt-detail-card" key={index}>
+                    <h4>Shirt #{index + 1}</h4>
+
+                    <label>Size</label>
+                    <select
+                      value={shirt.size}
+                      onChange={(event) =>
+                        updateShirtDetail(index, "size", event.target.value)
+                      }
+                    >
+                      {getSizes(group).map((size) => (
+                        <option key={size} value={size}>{size}</option>
+                      ))}
+                    </select>
+
+                    <label>Name (optional)</label>
+                    <input
+                      type="text"
+                      placeholder="Enter name"
+                      value={shirt.name}
+                      onChange={(event) =>
+                        updateShirtDetail(index, "name", event.target.value)
+                      }
+                    />
+
+                    <label>Name placement</label>
+                    <select
+                      value={shirt.namePlacement}
+                      onChange={(event) =>
+                        updateShirtDetail(index, "namePlacement", event.target.value)
+                      }
+                    >
+                      <option value="none">No name</option>
+                      <option value="front">Front</option>
+                      <option value="back">Back</option>
+                      <option value="both">Both front and back</option>
+                    </select>
+
+                    <label>Number (optional)</label>
+                    <input
+                      type="text"
+                      placeholder="Enter number"
+                      value={shirt.number}
+                      onChange={(event) =>
+                        updateShirtDetail(index, "number", event.target.value)
+                      }
+                    />
+
+                    <label>Number placement</label>
+                    <select
+                      value={shirt.numberPlacement}
+                      onChange={(event) =>
+                        updateShirtDetail(index, "numberPlacement", event.target.value)
+                      }
+                    >
+                      <option value="none">No number</option>
+                      <option value="front">Front</option>
+                      <option value="back">Back</option>
+                      <option value="both">Both front and back</option>
+                    </select>
+                  </div>
+                ))}
+
+                <button
+                  className="shop-button add-cart-button"
+                  onClick={addToCart}
+                >
+                  ADD TO CART
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {showCart && (
+        <div
+          className="chart-overlay"
+          onClick={() => setShowCart(false)}
+        >
+          <div
+            className="chart-modal cart-modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className="chart-close"
+              onClick={() => setShowCart(false)}
+            >
+              ✕ Close
+            </button>
+
+            <h2>Your Shopping Cart</h2>
 
             {cart.length === 0 ? (
               <p>Your cart is empty.</p>
@@ -358,23 +485,23 @@ function App() {
                     <h3>{item.name}</h3>
                     <p>{item.group} sizes</p>
 
-                    {item.sizes.map((size) => (
-                      <p key={size.size}>
-                        {size.size}: {size.quantity} pcs
-                      </p>
+                    {item.shirts.map((shirt, shirtIndex) => (
+                      <div className="shirt-cart-detail" key={shirtIndex}>
+                        <strong>Shirt #{shirtIndex + 1}</strong>
+                        <p>Size: {shirt.size}</p>
+                        <p>Name: {shirt.name || "None"}</p>
+                        <p>Name placement: {shirt.namePlacement}</p>
+                        <p>Number: {shirt.number || "None"}</p>
+                        <p>Number placement: {shirt.numberPlacement}</p>
+                      </div>
                     ))}
 
-                    <p>
-                      {item.quantity} pcs × {formatPrice(item.price)}
-                    </p>
-
+                    <p>{item.quantity} pcs × {formatPrice(item.price)}</p>
                     <strong>
                       {formatPrice(item.quantity * item.price)}
                     </strong>
 
-                    <button
-                      onClick={() => removeCartItem(index)}
-                    >
+                    <button onClick={() => removeCartItem(index)}>
                       Remove
                     </button>
                   </div>
@@ -396,9 +523,9 @@ function App() {
                 </button>
               </>
             )}
-          </section>
-        )}
-      </main>
+          </div>
+        </div>
+      )}
 
       {chart && (
         <div
