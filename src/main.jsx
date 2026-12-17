@@ -27,7 +27,11 @@ function App() {
       ]);
 
       if (productsResult.error || categoriesResult.error) {
-        setError("Unable to load products. Please try again later.");
+        setError(
+  productsResult.error?.message ||
+  categoriesResult.error?.message ||
+  "Unknown error"
+);
       } else {
         setProducts(productsResult.data || []);
         setCategories(categoriesResult.data || []);
