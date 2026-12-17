@@ -8,6 +8,61 @@ const ADULT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 const KIDS_SIZES = ["2", "4", "6", "8", "10", "12", "14"];
 
 function App() {
+
+  const submitOrder = async (event) => {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const items = cart.map((item) => ({
+        product_id: item.productId,
+        size_group: item.group,
+        garments: item.shirts.map((shirt) => ({
+          size: shirt.size,
+          name: shirt.name,
+          number: shirt.number,
+          name_placement: shirt.namePlacement,
+          number_placement: shirt.numberPlacement,
+          logo_placement: shirt.logoPlacement || "none",
+          logo_notes: shirt.logoNotes || "",
+        })),
+      }));
+
+      const { data, error } = await supabase.rpc(
+        "create_artistry_order",
+        {
+          p_customer_name: checkoutForm.name,
+          p_customer_phone: checkoutForm.phone,
+          p_customer_email: checkoutForm.email || null,
+          p_delivery_address: checkoutForm.address,
+          p_delivery_notes: checkoutForm.deliveryNotes,
+          p_customer_notes: checkoutForm.customerNotes,
+          p_items: items,
+        }
+      );
+
+      if (error) throw error;
+      if (!data?.success) throw new Error("Order could not be created.");
+
+      alert(
+        `Order successfully placed!\n\nOrder Number: ${data.order_number}\nTotal: ${formatPrice(data.total)}\n50% Downpayment: ${formatPrice(data.downpayment_amount)}`
+      );
+
+    } catch (error) {
+      console.error("Checkout error:", error);
+      alert(error.message || "Unable to place order.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
