@@ -610,7 +610,7 @@ const [checkoutForm, setCheckoutForm] = useState({
 
                 <button
                   className="shop-button"
-                  onClick={() => setShowCheckout(true)}
+             onClick={() => setShowCheckout(true)}
                 >
                   PROCEED TO CHECKOUT
                 </button>
