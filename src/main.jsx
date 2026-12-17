@@ -54,7 +54,41 @@ function App() {
         `Order successfully placed!\n\nOrder Number: ${data.order_number}\nTotal: ${formatPrice(data.total)}\n50% Downpayment: ${formatPrice(data.downpayment_amount)}`
       );
 
-      window.location.href = "https://m.me/ArtistryCoAds";
+      const orderMessage = `
+ARTISTRY CO. - NEW ORDER
+
+Order Number: ${data.order_number}
+
+Customer: ${checkoutForm.name}
+Phone: ${checkoutForm.phone}
+Address: ${checkoutForm.address}
+
+ORDER DETAILS:
+${cart.map((item) => `
+${item.name} (${item.group})
+${item.shirts.map((shirt, i) => `
+Shirt #${i + 1}
+Size: ${shirt.size}
+Name: ${shirt.name || "None"}
+Number: ${shirt.number || "None"}
+Name Placement: ${shirt.namePlacement}
+Number Placement: ${shirt.numberPlacement}
+Logo Placement: ${shirt.logoPlacement || "none"}
+Logo Notes: ${shirt.logoNotes || "None"}
+`).join("")}
+Quantity: ${item.quantity}
+`).join("\n")}
+
+Total: ${formatPrice(data.total)}
+Downpayment (50%): ${formatPrice(data.downpayment_amount)}
+Balance: ${formatPrice(data.balance_due)}
+
+I would like to submit my artwork and payment proof.
+`;
+
+window.location.href =
+  "https://m.me/ArtistryCoAds?text=" +
+  encodeURIComponent(orderMessage);
       
     } catch (error) {
       console.error("Checkout error:", error);
