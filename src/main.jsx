@@ -179,12 +179,14 @@ const [checkoutForm, setCheckoutForm] = useState({
 
       for (let i = 0; i < quantity; i++) {
         entries.push({
-          size,
-          name: "",
-          number: "",
-          namePlacement: "none",
-          numberPlacement: "none",
-        });
+  size,
+  name: "",
+  number: "",
+  namePlacement: "none",
+  numberPlacement: "none",
+  logoPlacement: "none",
+  logoNotes: "",
+});
       }
     });
 
