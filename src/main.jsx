@@ -22,6 +22,18 @@ function App() {
   const [shirtDetails, setShirtDetails] = useState([]);
   const [cart, setCart] = useState([]);
 
+  const [showCheckout, setShowCheckout] = useState(false);
+const [submitting, setSubmitting] = useState(false);
+
+const [checkoutForm, setCheckoutForm] = useState({
+  name: "",
+  phone: "",
+  email: "",
+  address: "",
+  deliveryNotes: "",
+  customerNotes: "",
+});
+
   useEffect(() => {
     async function loadStore() {
       const [productsResult, categoriesResult] = await Promise.all([
