@@ -512,6 +512,28 @@ const [checkoutForm, setCheckoutForm] = useState({
                       <option value="back">Back</option>
                       <option value="both">Both front and back</option>
                     </select>
+                    <label>Logo placement</label>
+<select
+  value={shirt.logoPlacement}
+  onChange={(event) =>
+    updateShirtDetail(index, "logoPlacement", event.target.value)
+  }
+>
+  <option value="none">No logo</option>
+  <option value="front">Front</option>
+  <option value="back">Back</option>
+  <option value="both">Both front and back</option>
+</select>
+
+<label>Logo notes (optional)</label>
+<input
+  type="text"
+  placeholder="e.g. Left chest, 3 inches"
+  value={shirt.logoNotes}
+  onChange={(event) =>
+    updateShirtDetail(index, "logoNotes", event.target.value)
+  }
+/>
                   </div>
                 ))}
 
