@@ -611,7 +611,7 @@ const [checkoutForm, setCheckoutForm] = useState({
 
       <h2>ARTISTRY CO. Checkout</h2>
 
-      <form onSubmit={(event) => event.preventDefault()}>
+       <form onSubmit={submitOrder}>
         <label>Full Name *</label>
         <input
           required
