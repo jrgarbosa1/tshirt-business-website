@@ -691,9 +691,9 @@ const [checkoutForm, setCheckoutForm] = useState({
           <p>Remaining Balance: {formatPrice(subtotal * 0.5)}</p>
         </div>
 
-        <button className="shop-button" type="submit">
-          CONTINUE
-        </button>
+<button className="shop-button" type="submit" disabled={submitting}>
+  {submitting ? "PLACING ORDER..." : "PLACE ORDER"}
+</button>
       </form>
     </div>
   </div>
