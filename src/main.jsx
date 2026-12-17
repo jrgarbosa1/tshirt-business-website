@@ -537,6 +537,113 @@ const [checkoutForm, setCheckoutForm] = useState({
         </div>
       )}
 
+      
+{showCheckout && (
+  <div
+    className="chart-overlay"
+    onClick={() => setShowCheckout(false)}
+  >
+    <div
+      className="chart-modal cart-modal"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <button
+        className="chart-close"
+        onClick={() => setShowCheckout(false)}
+      >
+        ✕ Close
+      </button>
+
+      <h2>ARTISTRY CO. Checkout</h2>
+
+      <form onSubmit={(event) => event.preventDefault()}>
+        <label>Full Name *</label>
+        <input
+          required
+          value={checkoutForm.name}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              name: event.target.value,
+            })
+          }
+        />
+
+        <label>Phone Number *</label>
+        <input
+          required
+          value={checkoutForm.phone}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              phone: event.target.value,
+            })
+          }
+        />
+
+        <label>Email (Optional)</label>
+        <input
+          type="email"
+          value={checkoutForm.email}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              email: event.target.value,
+            })
+          }
+        />
+
+        <label>Complete Delivery Address *</label>
+        <textarea
+          required
+          value={checkoutForm.address}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              address: event.target.value,
+            })
+          }
+        />
+
+        <label>Delivery Notes (Optional)</label>
+        <textarea
+          value={checkoutForm.deliveryNotes}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              deliveryNotes: event.target.value,
+            })
+          }
+        />
+
+        <label>Additional Order Notes (Optional)</label>
+        <textarea
+          value={checkoutForm.customerNotes}
+          onChange={(event) =>
+            setCheckoutForm({
+              ...checkoutForm,
+              customerNotes: event.target.value,
+            })
+          }
+        />
+
+        <div className="cart-total">
+          <h3>Order Summary</h3>
+          <p>Total Pieces: {cartQuantity}</p>
+          <h3>Subtotal: {formatPrice(subtotal)}</h3>
+          <p>Delivery Fee: To be negotiated through Messenger</p>
+          <h3>50% Downpayment: {formatPrice(subtotal * 0.5)}</h3>
+          <p>Remaining Balance: {formatPrice(subtotal * 0.5)}</p>
+        </div>
+
+        <button className="shop-button" type="submit">
+          CONTINUE
+        </button>
+      </form>
+    </div>
+  </div>
+)}
+
       {chart && (
         <div
           className="chart-overlay"
