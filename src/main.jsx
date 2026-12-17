@@ -528,7 +528,7 @@ const [checkoutForm, setCheckoutForm] = useState({
                 <button
                   className="shop-button"
                   onClick={() =>
-                    alert("Checkout will be added in a later step.")
+                    setShowCheckout(true);
                   }
                 >
                   PROCEED TO CHECKOUT
