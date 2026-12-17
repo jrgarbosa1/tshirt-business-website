@@ -699,3 +699,104 @@ footer small {
     padding: 16px;
   }
 }
+
+/* Popup ordering */
+.order-modal {
+  text-align: left;
+}
+
+.order-modal h2,
+.order-modal h3 {
+  text-align: center;
+}
+
+.order-modal label {
+  display: block;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+.order-modal input,
+.order-modal select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d5dbe5;
+  border-radius: 8px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.order-modal .size-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.order-modal .size-option {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e1e5ec;
+  border-radius: 8px;
+  margin: 0 !important;
+}
+
+.order-modal .size-option input {
+  width: 65px;
+}
+
+.shirt-details-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #e1e5ec;
+}
+
+.shirt-details-section h3 {
+  color: #101e38;
+}
+
+.shirt-detail-card {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #d5dbe5;
+  border-radius: 10px;
+  background: #f8f9fc;
+}
+
+.shirt-detail-card h4 {
+  margin: 0 0 12px;
+  color: #e32b3c;
+}
+
+.shirt-cart-detail {
+  padding: 10px;
+  margin: 10px 0;
+  background: #f5f7fb;
+  border-radius: 8px;
+}
+
+.cart-modal {
+  text-align: left;
+}
+
+.cart-modal h2 {
+  text-align: center;
+}
+
+.order-modal,
+.cart-modal {
+  max-width: 650px;
+}
+
+@media(max-width:600px) {
+  .order-modal,
+  .cart-modal {
+    padding: 16px;
+  }
+
+  .shirt-detail-card {
+    padding: 12px;
+  }
+}
