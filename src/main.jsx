@@ -584,6 +584,8 @@ const [checkoutForm, setCheckoutForm] = useState({
                         <p>Name placement: {shirt.namePlacement}</p>
                         <p>Number: {shirt.number || "None"}</p>
                         <p>Number placement: {shirt.numberPlacement}</p>
+                        <p>Logo placement: {shirt.logoPlacement || "none"}</p>
+                         <p>Logo notes: {shirt.logoNotes || "None"}</p>
                       </div>
                     ))}
 
