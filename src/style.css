@@ -779,18 +779,55 @@ footer small {
 
 .cart-modal {
   text-align: left;
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 90vh;
 }
 
 .cart-modal h2 {
   text-align: center;
+  margin-bottom: 24px;
 }
 
-.order-modal,
-.cart-modal {
-  max-width: 650px;
+.cart-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-@media(max-width:600px) {
+.cart-modal label {
+  display: block;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.cart-modal input,
+.cart-modal textarea,
+.cart-modal select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.cart-modal textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.cart-modal .cart-total {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f4f5f8;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
   .order-modal,
   .cart-modal {
     padding: 16px;
