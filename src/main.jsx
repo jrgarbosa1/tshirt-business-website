@@ -54,6 +54,8 @@ function App() {
         `Order successfully placed!\n\nOrder Number: ${data.order_number}\nTotal: ${formatPrice(data.total)}\n50% Downpayment: ${formatPrice(data.downpayment_amount)}`
       );
 
+window.location.href = "https://m.me/ArtistryCoAds";
+      
     } catch (error) {
       console.error("Checkout error:", error);
       alert(error.message || "Unable to place order.");
