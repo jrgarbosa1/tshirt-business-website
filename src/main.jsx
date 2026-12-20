@@ -407,6 +407,29 @@ const [checkoutForm, setCheckoutForm] = useState({
             <h2>{selectedProduct.name}</h2>
             <h3>{formatPrice(selectedProduct.price)} / piece</h3>
 
+            <h3>Choose Your Design</h3>
+
+<div className="design-grid">
+  {[1, 2, 3, 4, 5, 6].map((design) => (
+    <button
+      type="button"
+      key={design}
+      className={`design-card ${
+        selectedDesign === `Design ${design}` ? "selected" : ""
+      }`}
+      onClick={() => setSelectedDesign(`Design ${design}`)}
+    >
+      <div className="design-placeholder">
+        DESIGN {design}
+      </div>
+      <span>Design {design}</span>
+    </button>
+  ))}
+</div>
+
+{selectedDesign && (
+  <p>Selected: <strong>{selectedDesign}</strong></p>
+)}
             <label>Size category</label>
 
             {selectedProduct.kids_size_chart ? (
