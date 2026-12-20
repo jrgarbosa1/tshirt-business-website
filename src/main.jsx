@@ -360,6 +360,33 @@ const [checkoutForm, setCheckoutForm] = useState({
           <p className="eyebrow">OUR COLLECTION</p>
           <h2>Find Your Style.</h2>
           <p>Choose your favorite apparel and customize your order.</p>
+          <div className="category-icons">
+  {[
+    { name: "T-Shirt", icon: "👕" },
+    { name: "Polo Shirt", icon: "👔" },
+    { name: "Jersey", icon: "🏀" },
+    { name: "Long Sleeve", icon: "👕" },
+  ].map((item) => (
+    <button
+      key={item.name}
+      className="category-icon"
+      onClick={() => {
+        const product = products.find((p) =>
+          p.name.toLowerCase().includes(item.name.toLowerCase())
+        );
+        if (product) openOrder(product);
+      }}
+    >
+      <div>{item.icon}</div>
+      <span>{item.name}</span>
+    </button>
+  ))}
+
+  <a className="category-icon" href="#custom">
+    <div>＋</div>
+    <span>Customized</span>
+  </a>
+</div>
 
           {loading && <p>Loading products...</p>}
           {error && <p>{error}</p>}
