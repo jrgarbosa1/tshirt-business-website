@@ -105,6 +105,7 @@ window.location.href =
   const [error, setError] = useState("");
 
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [currentPage, setCurrentPage] = useState("home");
   const [selectedDesign, setSelectedDesign] = useState(null);
   const [showCart, setShowCart] = useState(false);
   const [chart, setChart] = useState(null);
@@ -175,14 +176,15 @@ const [checkoutForm, setCheckoutForm] = useState({
       : product.adult_size_chart;
 
   const openOrder = (product) => {
-    setSelectedProduct(product);
-    setSelectedDesign(null);
-    setGroup("Adult");
-    setQuantities({});
-    setShirtDetails([]);
-    setChart(null);
-    setShowCart(false);
-  };
+  setSelectedProduct(product);
+  setCurrentPage("designs");
+  setSelectedDesign(null);
+  setGroup("Adult");
+  setQuantities({});
+  setShirtDetails([]);
+  setChart(null);
+  setShowCart(false);
+};
 
   const closeOrder = () => {
     setSelectedProduct(null);
@@ -401,11 +403,8 @@ const [checkoutForm, setCheckoutForm] = useState({
       </main>
 
       {selectedProduct && (
-        <div className="chart-overlay" onClick={closeOrder}>
-          <div
-            className="chart-modal order-modal"
-            onClick={(event) => event.stopPropagation()}
-          >
+  <section className="design-page">
+          <section className="design-page">
             <button className="chart-close" onClick={closeOrder}>
               ✕ Close
             </button>
@@ -610,10 +609,9 @@ const [checkoutForm, setCheckoutForm] = useState({
                   ADD TO CART
                 </button>
               </div>
-            )}
-          </div>
-        </div>
-      )}
+                       )}
+  </section>
+)}
 
       {showCart && (
         <div
