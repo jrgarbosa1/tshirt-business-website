@@ -295,8 +295,12 @@ const [checkoutForm, setCheckoutForm] = useState({
     <>
       <header className="navbar">
         <div className="logo">
-          ARTISTRY <span>CO.</span>
-        </div>
+  <img
+    src="/artistry-logo.webp"
+    alt="ARTISTRY CO."
+    className="logo-image"
+  />
+</div>
 
         <nav>
           <a href="#home">Home</a>
