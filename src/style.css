@@ -892,3 +892,47 @@ footer small {
   color: #101e38;
   margin-bottom: 10px;
 }
+.category-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin: 30px 0 45px;
+}
+
+.category-icon {
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #101e38;
+  text-align: center;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.category-icon div {
+  background: #b9000b;
+  color: white;
+  border-radius: 22px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  margin-bottom: 12px;
+}
+
+.category-icon:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .category-icons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .category-icon div {
+    font-size: 45px;
+  }
+}
