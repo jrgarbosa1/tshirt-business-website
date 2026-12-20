@@ -881,3 +881,14 @@ footer small {
   margin-top: 8px;
   font-weight: 600;
 }
+
+.design-page {
+  min-height: 80vh;
+  padding: 40px 5%;
+  background: #f5f6f8;
+}
+
+.design-page h2 {
+  color: #101e38;
+  margin-bottom: 10px;
+}
