@@ -174,6 +174,7 @@ const [checkoutForm, setCheckoutForm] = useState({
 
   const openOrder = (product) => {
     setSelectedProduct(product);
+    setSelectedDesign(null);
     setGroup("Adult");
     setQuantities({});
     setShirtDetails([]);
@@ -257,6 +258,7 @@ const [checkoutForm, setCheckoutForm] = useState({
       productId: selectedProduct.id,
       name: selectedProduct.name,
       group,
+      design: selectedDesign,
       price: Number(selectedProduct.price),
       shirts: shirtDetails.map((shirt) => ({ ...shirt })),
       quantity: shirtDetails.length,
