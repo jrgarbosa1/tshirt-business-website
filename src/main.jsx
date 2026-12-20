@@ -107,6 +107,7 @@ window.location.href =
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedDesign, setSelectedDesign] = useState(null);
+  const [showDesignDetails, setShowDesignDetails] = useState(false);
   const [showCart, setShowCart] = useState(false);
   const [chart, setChart] = useState(null);
 
@@ -460,7 +461,10 @@ const closeOrder = () => {
       className={`design-card ${
         selectedDesign === `Design ${design}` ? "selected" : ""
       }`}
-      onClick={() => setSelectedDesign(`Design ${design}`)}
+      onClick={() => {
+  setSelectedDesign(`Design ${design}`);
+  setShowDesignDetails(true);
+}}
     >
       <div className="design-placeholder">
         DESIGN {design}
@@ -470,7 +474,7 @@ const closeOrder = () => {
   ))}
 </div>
 
-{selectedDesign && (
+{showDesignDetails && selectedDesign && (
   <p>Selected: <strong>{selectedDesign}</strong></p>
 )}
             <label>Size category</label>
