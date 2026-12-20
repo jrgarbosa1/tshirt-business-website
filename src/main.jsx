@@ -439,7 +439,6 @@ const closeOrder = () => {
 
       {selectedProduct && (
   <section className="design-page">
-          <section className="design-page">
             <button className="chart-close" onClick={closeOrder}>
               ✕ Close
             </button>
