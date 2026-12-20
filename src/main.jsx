@@ -103,6 +103,7 @@ window.location.href =
   const [error, setError] = useState("");
 
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedDesign, setSelectedDesign] = useState(null);
   const [showCart, setShowCart] = useState(false);
   const [chart, setChart] = useState(null);
 
