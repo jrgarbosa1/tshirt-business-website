@@ -108,6 +108,8 @@ window.location.href =
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedDesign, setSelectedDesign] = useState(null);
   const [showDesignDetails, setShowDesignDetails] = useState(false);
+  const [previewIndex, setPreviewIndex] = useState(0);
+const [showLargePreview, setShowLargePreview] = useState(false);
   const [showCart, setShowCart] = useState(false);
   const [chart, setChart] = useState(null);
 
@@ -475,9 +477,42 @@ const closeOrder = () => {
 </div>
 
 {showDesignDetails && selectedDesign && (
-  <p>Selected: <strong>{selectedDesign}</strong></p>
-)}
-            <label>Size category</label>
+  <div className="design-details-overlay">
+    <div className="design-details-modal">
+      <button
+  className="chart-close"
+  onClick={() => setShowDesignDetails(false)}
+>
+  ✕ Close
+</button>
+      <div className="design-preview">
+  <button
+    onClick={() =>
+      setPreviewIndex((previewIndex + 2) % 3)
+    }
+  >
+    ❮
+  </button>
+
+  <div
+    className="design-preview-image"
+    onClick={() => setShowLargePreview(true)}
+  >
+    {["FRONT VIEW", "BACK VIEW", "DETAIL VIEW"][previewIndex]}
+    <p>Click to enlarge</p>
+  </div>
+
+  <button
+    onClick={() =>
+      setPreviewIndex((previewIndex + 1) % 3)
+    }
+  >
+    ❯
+  </button>
+</div>
+      <p>Selected: <strong>{selectedDesign}</strong></p>
+
+      <label>Size category</label>
 
             {selectedProduct.kids_size_chart ? (
               <select
@@ -650,10 +685,12 @@ const closeOrder = () => {
                 >
                   ADD TO CART
                 </button>
-              </div>
-                       )}
-  </section>
-)}
+                            </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )}
 
       {showCart && (
         <div
