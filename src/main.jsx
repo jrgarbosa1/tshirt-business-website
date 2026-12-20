@@ -358,12 +358,13 @@ const closeOrder = () => {
           <p className="eyebrow">OUR COLLECTION</p>
           <h2>Find Your Style.</h2>
           <p>Choose your favorite apparel and customize your order.</p>
-          <div className="category-icons">
+          
+<div className="category-icons">
   {[
-    { name: "T-Shirt", icon: "👕" },
-    { name: "Polo Shirt", icon: "👔" },
-    { name: "Jersey", icon: "🏀" },
-    { name: "Long Sleeve", icon: "👕" },
+    { name: "T-Shirt", image: "/a TSHIRT.webp" },
+    { name: "Polo Shirt", image: "/a POLO TSHIRT.webp" },
+    { name: "Jersey", image: "/A JERSEY.webp" },
+    { name: "Long Sleeve", image: "/a LONG SLEEVE.webp" },
   ].map((item) => (
     <button
       key={item.name}
@@ -375,7 +376,9 @@ const closeOrder = () => {
         if (product) openOrder(product);
       }}
     >
-      <div>{item.icon}</div>
+      <div>
+        <img src={item.image} alt={item.name} />
+      </div>
       <span>{item.name}</span>
     </button>
   ))}
@@ -385,6 +388,7 @@ const closeOrder = () => {
     <span>Customized</span>
   </a>
 </div>
+
 
           {loading && <p>Loading products...</p>}
           {error && <p>{error}</p>}
