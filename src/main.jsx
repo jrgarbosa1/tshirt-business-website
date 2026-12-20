@@ -510,6 +510,23 @@ const closeOrder = () => {
     ❯
   </button>
 </div>
+     {showLargePreview && (
+  <div
+    className="large-preview-overlay"
+    onClick={() => setShowLargePreview(false)}
+  >
+    <div className="large-preview-modal">
+      <button
+        className="chart-close"
+        onClick={() => setShowLargePreview(false)}
+      >
+        ✕ Close
+      </button>
+      <h3>{["FRONT VIEW", "BACK VIEW", "DETAIL VIEW"][previewIndex]}</h3>
+      <p>Design preview will appear here.</p>
+    </div>
+  </div>
+)}
       <p>Selected: <strong>{selectedDesign}</strong></p>
 
       <label>Size category</label>
