@@ -21,18 +21,19 @@ function App() {
 
     try {
       const items = cart.map((item) => ({
-        product_id: item.productId,
-        size_group: item.group,
-        garments: item.shirts.map((shirt) => ({
-          size: shirt.size,
-          name: shirt.name,
-          number: shirt.number,
-          name_placement: shirt.namePlacement,
-          number_placement: shirt.numberPlacement,
-          logo_placement: shirt.logoPlacement || "none",
-          logo_notes: shirt.logoNotes || "",
-        })),
-      }));
+  product_id: item.productId,
+  size_group: item.group,
+  design_name: item.design || "",
+  garments: item.shirts.map((shirt) => ({
+    size: shirt.size,
+    name: shirt.name,
+    number: shirt.number,
+    name_placement: shirt.namePlacement,
+    number_placement: shirt.numberPlacement,
+    logo_placement: shirt.logoPlacement || "none",
+    logo_notes: shirt.logoNotes || "",
+  })),
+}));
 
       const { data, error } = await supabase.rpc(
         "create_artistry_order",
