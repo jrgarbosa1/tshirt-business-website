@@ -940,3 +940,66 @@ footer small {
     font-size: 45px;
   }
 }
+.design-details-overlay,
+.large-preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.design-details-modal {
+  background: #101e38;
+  color: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.design-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.design-preview-image {
+  flex: 1;
+  min-height: 250px;
+  background: #eeeeee;
+  color: #101e38;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.design-preview button {
+  background: #e32b3c;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.large-preview-modal {
+  background: white;
+  color: #101e38;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+}
