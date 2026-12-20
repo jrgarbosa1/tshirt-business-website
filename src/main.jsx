@@ -637,6 +637,10 @@ const [checkoutForm, setCheckoutForm] = useState({
                     <h3>{item.name}</h3>
                     <p>{item.group} sizes</p>
 
+                    <p>
+  <strong>Selected Design:</strong> {item.design || "Not selected"}
+</p>
+
                     {item.shirts.map((shirt, shirtIndex) => (
                       <div className="shirt-cart-detail" key={shirtIndex}>
                         <strong>Shirt #{shirtIndex + 1}</strong>
