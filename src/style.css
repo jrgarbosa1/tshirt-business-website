@@ -47,13 +47,16 @@ h1, h2, h3, h4, p {
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
 }
 
-.logo span {
-  color: #e32b3c;
+.logo-image {
+  height: 55px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
 }
 
 .navbar nav {
