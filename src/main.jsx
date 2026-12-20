@@ -186,17 +186,15 @@ const [checkoutForm, setCheckoutForm] = useState({
   setShowCart(false);
 };
 
- const closeOrder = () => {
+
+const closeOrder = () => {
   setSelectedProduct(null);
   setCurrentPage("home");
   setQuantities({});
   setShirtDetails([]);
   setSelectedDesign(null);
 };
-    setSelectedProduct(null);
-    setQuantities({});
-    setShirtDetails([]);
-  };
+
 
   const updateQuantity = (size, value) => {
     const safeValue = Math.max(0, Math.floor(Number(value) || 0));
