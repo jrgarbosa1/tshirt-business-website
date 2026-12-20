@@ -186,7 +186,13 @@ const [checkoutForm, setCheckoutForm] = useState({
   setShowCart(false);
 };
 
-  const closeOrder = () => {
+ const closeOrder = () => {
+  setSelectedProduct(null);
+  setCurrentPage("home");
+  setQuantities({});
+  setShirtDetails([]);
+  setSelectedDesign(null);
+};
     setSelectedProduct(null);
     setQuantities({});
     setShirtDetails([]);
@@ -321,8 +327,10 @@ const [checkoutForm, setCheckoutForm] = useState({
         </button>
       </header>
 
-      <main>
-        <section className="hero" id="home">
+  <main>
+  {currentPage === "home" && (
+    <>
+      <section className="hero" id="home">
           <div className="hero-content">
             <p className="eyebrow">CUSTOM SUBLIMATION APPAREL</p>
             <h1>
@@ -399,7 +407,9 @@ const [checkoutForm, setCheckoutForm] = useState({
             Have your own artwork? Let us create apparel just for you.
           </p>
           <p className="coming">CUSTOM ORDERING COMING SOON</p>
-        </section>
+           </section>
+      </>
+      )}
       </main>
 
       {selectedProduct && (
