@@ -701,8 +701,8 @@ const closeOrder = () => {
                   onClick={addToCart}
                 >
                   ADD TO CART
-                </button>
-                            </div>
+                     </button>
+              </div>
             )}
           </div>
         </div>
