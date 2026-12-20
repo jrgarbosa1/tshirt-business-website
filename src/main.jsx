@@ -69,6 +69,7 @@ ORDER DETAILS:
 
 ${cart.map((item) => `
 ${item.name} (${item.group})
+Design: ${item.design || "Not selected"}
 
 ${item.shirts.map((shirt, i) =>
   `${i + 1}. ${shirt.name || "No name"} - ${shirt.size} - ${shirt.number || "No number"}`
